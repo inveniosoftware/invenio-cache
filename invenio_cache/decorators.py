@@ -39,10 +39,12 @@ def cached_with_expiration(f):
     This implementation is highly inspired by the native functools.lru_cache. This
     func can be replaced if/when lru_cache will accept an expiration time.
 
-    To tune cache ttl and entropy, the decorated function should have the following
+    To tune cache ttl and entropy, the decorated function accepts the following
     kwargs:
-    :param cache_ttl (int): Expiration time in seconds. Default is 3600 seconds.
-    :param cache_entropy (bool): Add entropy to cache expiration. Default is True.
+
+    Args:
+        cache_ttl (int): Expiration time in seconds. Default is 3600 seconds.
+        cache_entropy (bool): Add entropy to cache expiration. Default is True.
     """
     cache = {}
     cache_lock = threading.Lock()

@@ -6,7 +6,7 @@
 [project]
 name = "invenio-cache"
 description = "Cache module for Invenio."
-readme = "README.rst"
+readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [
@@ -42,7 +42,6 @@ tests = [
   "pytest-invenio>=4.0.0,<5.0.0",
   "pytest-mock>=1.6.0",
   "redis>=2.10.5",
-  "sphinx>=3",
 ]
 
 [build-system]
@@ -64,7 +63,7 @@ profile = "black"
 add_ignore = "D401"
 
 [tool.pytest.ini_options]
-addopts = '--black --isort --pydocstyle --doctest-glob="*.rst" --doctest-modules --cov=invenio_cache --cov-report=term-missing'
+addopts = '--black --isort --pydocstyle --doctest-modules --cov=invenio_cache --cov-report=term-missing'
 filterwarnings = ["ignore::pytest.PytestDeprecationWarning"]
 testpaths = "tests invenio_cache"
 live_server_scope = "module"

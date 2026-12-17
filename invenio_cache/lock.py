@@ -21,31 +21,31 @@ class Lock:
     def __init__(self, lock_id):
         """Initialises the lock instance.
 
-        It does not grant access to the lock itself. To access the lock, call ``lock.acquire``.
+        It does not grant access to the lock itself. To access the lock, call `lock.acquire`.
         The lock can be used in two ways:
 
-        1) inside a context:
+        1. inside a context:
 
-        .. code-block:: python
+           ```python
+           with lock(lock_id) as lock:
+               lock.acquire()
+               f()
+           ```
 
-            with lock(lock_id) as lock:
-                lock.acquire()
-                f()
+        2. manually calling each block / unblock mechanism:
 
-        2) manually calling each block / unblock mechanism:
+           ```python
+           lock = lock(lock_id)
+           try:
+               lock.acquire()
+               f()
+               lock.release()
+           except LockAcquireFailed:
+               pass
+           ```
 
-        .. code-block:: python
-
-            lock = lock(lock_id)
-            try:
-                lock.acquire()
-                f()
-                lock.release()
-            except LockAcquireFailed:
-                pass
-
-        :param lock_id: id of the lock.
-        :type lock_id: str
+        Args:
+            lock_id (str): id of the lock.
         """
         self.lock_id = lock_id
         self._created = datetime.now(timezone.utc)
@@ -68,10 +68,8 @@ class Lock:
     def acquire(self, **kwargs):
         """Attempts to acquire the lock.
 
-        .. warning:
-
-            The method to adcquire the lock must be atomic.
-
+        Warning:
+            The method to acquire the lock must be atomic.
         """
         raise NotImplementedError
 
@@ -105,13 +103,17 @@ class CachedMutex(Lock):
         The method to adcquire the lock must be atomic.
 
         If an error occurred with the backend, the exception is logged and re-raised.
-        If the lock was not released, a ``LockReleaseFailed`` exception is raised.
+        If the lock was not acquired, a `LockAcquireFailed` exception is raised.
 
-        :returns: ``True`` if the lock was acquired, ``False`` otherwise .
-        :rtype: boolean
-        :param timeout: lock key timeout.
-        :type timeout: int
-        :raises: Exception, LockReleaseFailed
+        Args:
+            timeout (int): lock key timeout.
+
+        Returns:
+            bool: `True` if the lock was acquired, `False` otherwise.
+
+        Raises:
+            Exception: if an error occurred with the cache backend.
+            LockAcquireFailed: if the lock could not be acquired.
         """
         success = False
         try:
@@ -133,11 +135,14 @@ class CachedMutex(Lock):
         """Attempts to release the lock.
 
         If an error occurred with the backend, the exception is logged and re-raised.
-        If the lock was not released, a ``LockReleaseFailed`` exception is raised.
+        If the lock was not released, a `LockReleaseFailed` exception is raised.
 
-        :returns: ``True`` if the lock was released, ``False`` otherwise .
-        :rtype: boolean
-        :raises: Exception, LockReleaseFailed
+        Returns:
+            bool: `True` if the lock was released, `False` otherwise.
+
+        Raises:
+            Exception: if an error occurred with the cache backend.
+            LockReleaseFailed: if the lock could not be released.
         """
         success = False
         try:
@@ -157,13 +162,15 @@ class CachedMutex(Lock):
     def exists(self):
         """Checks if the lock exists.
 
-        :return: ``True``if the lock exists, ``False``otherwise.
-        :rtype: bool
-        :raises: Exception
+        Returns:
+            bool: `True` if the lock exists, `False` otherwise.
+
+        Raises:
+            Exception: if an error occurred with the cache backend.
         """
         exists = False
         try:
-            # ``has``is a cheaper operation than ``get``
+            # `has` is a cheaper operation than `get`
             exists = self._cache.has(self.lock_id)
         except:
             # Unexpected error with the cache, we just log it and re-raise
@@ -185,17 +192,19 @@ class CachedMutex(Lock):
 
         The lock's timeout is updated in the cache, effectively prolonging the lock's duration.
 
-        .. note::
-
+        Note:
             This method requires that the caller has the necessary permission.
 
-        .. warning::
-
+        Warning:
             If the lock didn't exist before renewing, it will be created with the new timeout.
 
-        :param timeout: New timeout, in seconds.
-        :type timeout: int
-        :raises: Exception, LockAcquireFailed, LockRenewPermissionDenied
+        Args:
+            timeout (int): New timeout, in seconds.
+
+        Raises:
+            Exception: if an error occurred with the cache backend.
+            LockAcquireFailed: if the lock could not be acquired or renewed.
+            LockRenewPermissionDenied: if the caller lacks permission to renew the lock.
         """
         success = False
         if not self._has_permission():

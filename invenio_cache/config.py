@@ -8,15 +8,14 @@
 By default the module is configured to use a Redis database 0 on localhost.
 The underlying Flask-Caching module however supports many other cahe backends.
 
-For how to configure other cache backends please refer to the `Flask-Caching
-<http://pythonhosted.org/Flask-Caching/#configuring-flask-caching>`_
+For how to configure other cache backends please refer to the
+[Flask-Caching](https://flask-caching.readthedocs.io/en/latest/)
 documentation.
 """
 
 CACHE_KEY_PREFIX = "cache::"
 """Cache key prefix."""
 
-#: Sets the cache type.
 CACHE_TYPE = "flask_caching.backends.RedisCache"
 """Cache type.
 

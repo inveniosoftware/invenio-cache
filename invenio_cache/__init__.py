@@ -6,8 +6,7 @@
 
 """Cache module for Invenio.
 
-Initialization
---------------
+## Initialization
 
 Create a Flask application:
 
@@ -20,8 +19,8 @@ Initialize Invenio-Cache:
 >>> from invenio_cache import InvenioCache
 >>> ext = InvenioCache(app)
 
-Jinja bytecode caching
-----------------------
+## Jinja bytecode caching
+
 By default Jinja only supports filesystem and memcached backends for bytecode
 caching. Invenio-Cache provides another backend, which will use the default
 configured cache backend instead (and thus e.g. supports Redis). Bytecode
@@ -40,8 +39,8 @@ Enabling the bytecode cache is as simple as:
 ...     bytecode_cache=BytecodeCache(app)
 ... )
 
-Programmatic API
-----------------
+## Programmatic API
+
 The programmatic cache API is very simple. First get your cache instance:
 
 >>> cache = ext.cache
@@ -60,11 +59,10 @@ True
 >>> current_cache.delete('mykey')
 True
 
-Further documentation
----------------------
-`Flask-Caching
-<http://pythonhosted.org/Flask-Caching/#configuring-flask-caching>`_ has a good
-and extensive API documentation so please refer to that for other APIs such
+## Further documentation
+
+[Flask-Caching](https://flask-caching.readthedocs.io/en/latest/)
+has a good and extensive API documentation so please refer to that for other APIs such
 as cache decorators for view, memoization of functions, Jinja snippet caching.
 """
 
